@@ -8,7 +8,7 @@ Fast validation suite for international phone numbers, EU VAT IDs, postal codes,
 
 Zero-dependency validation helper routines for international data validation in web forms, APIs, and edge microservices.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/validators](https://worldkit.dev/docs/validators)
+📚 **Full Documentation**: [https://worldkit.in/docs/validators](https://worldkit.in/docs/validators)
 
 ---
 
@@ -104,4 +104,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

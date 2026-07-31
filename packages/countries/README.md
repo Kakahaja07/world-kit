@@ -8,7 +8,7 @@ Fast, tree-shakeable country dataset for JavaScript, TypeScript, Cloudflare Work
 
 Lookup 250+ countries and territories by ISO2, ISO3, numeric ID, or country name with instant $O(1)$ hash map performance.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/countries](https://worldkit.dev/docs/countries)
+📚 **Full Documentation**: [https://worldkit.in/docs/countries](https://worldkit.in/docs/countries)
 
 ---
 
@@ -117,4 +117,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

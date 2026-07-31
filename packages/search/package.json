@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/search",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fast multi-field prefix and O(1) index search engine",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -50,5 +50,13 @@
     "geodata",
     "i18n",
     "developer-tools"
-  ]
+  ],
+  "license": "MIT",
+  "homepage": "https://worldkit.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git",
+    "directory": "packages/search"
+  },
+  "author": "WorldKit <hello@worldkit.in>"
 }

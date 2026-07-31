@@ -8,7 +8,7 @@ Formatting utilities for currencies, multi-line postal addresses, and internatio
 
 Format prices, addresses, and phone numbers with clean, localized outputs.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/formatters](https://worldkit.dev/docs/formatters)
+📚 **Full Documentation**: [https://worldkit.in/docs/formatters](https://worldkit.in/docs/formatters)
 
 ---
 
@@ -102,4 +102,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

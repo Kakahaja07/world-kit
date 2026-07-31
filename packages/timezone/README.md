@@ -8,7 +8,7 @@ Fast IANA timezone dataset and UTC offset lookup library for JavaScript & TypeSc
 
 Lookup 400+ IANA timezones by country ISO2 code and resolve UTC offsets instantly.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/timezone](https://worldkit.dev/docs/timezone)
+📚 **Full Documentation**: [https://worldkit.in/docs/timezone](https://worldkit.in/docs/timezone)
 
 ---
 
@@ -82,4 +82,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

@@ -8,7 +8,7 @@ Fast states, provinces, and territorial subdivisions dataset for JavaScript & Ty
 
 Lookup 4,000+ states, provinces, regions, and territories for any country.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/states](https://worldkit.dev/docs/states)
+📚 **Full Documentation**: [https://worldkit.in/docs/states](https://worldkit.in/docs/states)
 
 ---
 
@@ -95,4 +95,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

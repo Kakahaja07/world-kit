@@ -2,6 +2,13 @@
   "name": "worldkit-monorepo",
   "private": true,
   "description": "The modern global data toolkit for JavaScript & TypeScript",
+  "license": "MIT",
+  "homepage": "https://worldkit.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git"
+  },
+  "author": "WorldKit <hello@worldkit.in>",
   "packageManager": "pnpm@10.18.3",
   "scripts": {
     "build": "pnpm --recursive run build",

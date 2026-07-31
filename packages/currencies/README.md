@@ -8,7 +8,7 @@ Fast ISO-4217 currency dataset and helper utilities for JavaScript & TypeScript.
 
 Lookup 160+ ISO-4217 currencies, currency symbols, and country-to-currency mappings with $O(1)$ performance.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/currencies](https://worldkit.dev/docs/currencies)
+📚 **Full Documentation**: [https://worldkit.in/docs/currencies](https://worldkit.in/docs/currencies)
 
 ---
 
@@ -111,4 +111,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

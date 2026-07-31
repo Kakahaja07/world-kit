@@ -1,15 +1,17 @@
 name: Publish to NPM
 
 on:
-  push:
-    branches: [main, master]
   release:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   publish:
-    name: Publish Packages to NPM
+    name: Publish @worldkit v1.0.2 to NPM
     runs-on: ubuntu-latest
 
     steps:
@@ -26,17 +28,20 @@ jobs:
           cache: pnpm
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Verify NPM auth and scope access
+      - name: Verify NPM Authentication
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::NPM_TOKEN secret is empty or missing. Check the secret name matches 'NPM_TOKEN'."
+            echo "::error::NPM_TOKEN secret is empty or missing."
             exit 1
           fi
-          echo "Authenticated to npm as: $(npm whoami)"
-          echo "Access to @worldkit org (informational, non-fatal):"
-          npm org ls worldkit || echo "Could not list org - token may lack Organizations:read. Not fatal for publishing."
+          echo "✓ Authenticated to npm as: $(npm whoami)"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Verify LICENSE file
+        run: |
+          test -f LICENSE || (echo "::error::LICENSE file missing!" && exit 1)
+          echo "✓ LICENSE file present"
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -49,7 +54,24 @@ jobs:
       - name: Build Monorepo Packages
         run: pnpm build
 
+      - name: Verify package metadata before publish
+        run: |
+          echo "📦 Pre-publish verification:"
+          for pkg in packages/*/package.json; do
+            name=$(node -e "console.log(require('./$pkg').name)")
+            version=$(node -e "console.log(require('./$pkg').version)")
+            license=$(node -e "console.log(require('./$pkg').license || 'MISSING')")
+            homepage=$(node -e "console.log(require('./$pkg').homepage || 'MISSING')")
+            echo "  ✓ $name@$version | license: $license | homepage: $homepage"
+          done
+
       - name: Publish Packages to NPM
         run: pnpm -r publish --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Post-publish summary
+        run: |
+          echo "🎉 Successfully published all @worldkit packages v1.0.2!"
+          echo "📚 Documentation: https://worldkit.in"
+          echo "📦 NPM: https://www.npmjs.com/org/worldkit"

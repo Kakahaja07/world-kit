@@ -8,7 +8,7 @@ Fast, lightweight global cities dataset for JavaScript & TypeScript.
 
 Lookup major world cities by country code, city name, and geographical coordinates (`lat`/`lng`).
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/cities](https://worldkit.dev/docs/cities)
+📚 **Full Documentation**: [https://worldkit.in/docs/cities](https://worldkit.in/docs/cities)
 
 ---
 
@@ -102,4 +102,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

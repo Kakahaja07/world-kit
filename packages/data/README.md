@@ -8,7 +8,7 @@ Core compiled immutable global datasets for WorldKit packages.
 
 Ultra-compact, pre-compiled immutable JSON datasets for countries, currencies, cities, states, timezones, and languages.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/data](https://worldkit.dev/docs/data)
+📚 **Full Documentation**: [https://worldkit.in/docs/data](https://worldkit.in/docs/data)
 
 ---
 
@@ -97,4 +97,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

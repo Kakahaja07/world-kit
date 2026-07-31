@@ -8,7 +8,7 @@ Fast international phone code lookup, E.164 validation, and formatting library f
 
 Lookup country dial codes, expected mobile lengths, validate E.164 phone numbers, and format numbers cleanly.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/phone](https://worldkit.dev/docs/phone)
+📚 **Full Documentation**: [https://worldkit.in/docs/phone](https://worldkit.in/docs/phone)
 
 ---
 
@@ -100,4 +100,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

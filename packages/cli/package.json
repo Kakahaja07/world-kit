@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Command-line interface for @worldkit data lookup",
   "bin": {
     "world": "./dist/index.js"
@@ -43,5 +43,13 @@
     "geodata",
     "i18n",
     "developer-tools"
-  ]
+  ],
+  "license": "MIT",
+  "homepage": "https://worldkit.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git",
+    "directory": "packages/cli"
+  },
+  "author": "WorldKit <hello@worldkit.in>"
 }

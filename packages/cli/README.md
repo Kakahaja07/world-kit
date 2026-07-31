@@ -8,7 +8,7 @@ Command line toolkit for instant global data searches and lookups right from you
 
 Search countries, currencies, cities, and validate phone numbers directly in your terminal.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/cli](https://worldkit.dev/docs/cli)
+📚 **Full Documentation**: [https://worldkit.in/docs/cli](https://worldkit.in/docs/cli)
 
 ---
 
@@ -78,4 +78,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

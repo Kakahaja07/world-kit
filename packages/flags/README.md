@@ -8,7 +8,7 @@ Fast Unicode flag emoji generator and SVG flag helper for JavaScript & TypeScrip
 
 Generate Unicode country flag emojis and clean vector SVG flag URLs for any country ISO2 code.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/flags](https://worldkit.dev/docs/flags)
+📚 **Full Documentation**: [https://worldkit.in/docs/flags](https://worldkit.in/docs/flags)
 
 ---
 
@@ -78,4 +78,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

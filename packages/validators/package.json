@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/validators",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Unified validator functions for phone, VAT, postal code, country, and currency",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -50,5 +50,13 @@
     "geodata",
     "i18n",
     "developer-tools"
-  ]
+  ],
+  "license": "MIT",
+  "homepage": "https://worldkit.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git",
+    "directory": "packages/validators"
+  },
+  "author": "WorldKit <hello@worldkit.in>"
 }

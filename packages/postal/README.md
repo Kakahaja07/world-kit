@@ -8,7 +8,7 @@ Postal code regex pattern matching and ZIP code validation library for JavaScrip
 
 Retrieve country-specific postal code regex patterns and validate ZIP codes worldwide.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/postal](https://worldkit.dev/docs/postal)
+📚 **Full Documentation**: [https://worldkit.in/docs/postal](https://worldkit.in/docs/postal)
 
 ---
 
@@ -80,4 +80,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

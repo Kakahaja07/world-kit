@@ -8,7 +8,7 @@ Ultra-fast (<3ms) multi-entity search engine for countries, currencies, cities, 
 
 Perform instant fuzzy multi-entity queries across all WorldKit datasets in under 3ms execution time.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/search](https://worldkit.dev/docs/search)
+📚 **Full Documentation**: [https://worldkit.in/docs/search](https://worldkit.in/docs/search)
 
 ---
 
@@ -96,4 +96,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

@@ -8,7 +8,7 @@ Fast ISO 639-1 languages dataset for JavaScript & TypeScript.
 
 Lookup 180+ ISO 639-1 languages, native language names, and country-to-language mappings.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/languages](https://worldkit.dev/docs/languages)
+📚 **Full Documentation**: [https://worldkit.in/docs/languages](https://worldkit.in/docs/languages)
 
 ---
 
@@ -94,4 +94,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

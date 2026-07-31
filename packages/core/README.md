@@ -9,7 +9,7 @@ One global toolkit for JavaScript, TypeScript, React, Cloudflare Workers, and No
 
 **WorldKit** is the modern, ultra-fast global data toolkit. It provides instant $O(1)$ lookups for countries, currencies, cities, states, timezones, languages, flags, E.164 phone formatting & validation, EU VAT checks, postal codes, and a sub-3ms multi-entity search engine.
 
-📚 **Full Documentation & Interactive Playground**: [https://worldkit.dev](https://worldkit.dev)
+📚 **Full Documentation & Interactive Playground**: [https://worldkit.in](https://worldkit.in)
 
 ---
 
@@ -99,23 +99,23 @@ WorldKit is built as a monorepo of tree-shakeable micro-packages:
 
 | Package | Purpose | Docs Link |
 | :--- | :--- | :--- |
-| [`@worldkit/countries`](https://www.npmjs.com/package/@worldkit/countries) | 250+ countries dataset & ISO2/ISO3 lookup | [Docs](https://worldkit.dev/docs/countries) |
-| [`@worldkit/currencies`](https://www.npmjs.com/package/@worldkit/currencies) | 160+ ISO-4217 currencies & symbols | [Docs](https://worldkit.dev/docs/currencies) |
-| [`@worldkit/cities`](https://www.npmjs.com/package/@worldkit/cities) | World cities filtered by country | [Docs](https://worldkit.dev/docs/cities) |
-| [`@worldkit/states`](https://www.npmjs.com/package/@worldkit/states) | 4,000+ states, provinces & subdivisions | [Docs](https://worldkit.dev/docs/states) |
-| [`@worldkit/phone`](https://www.npmjs.com/package/@worldkit/phone) | E.164 phone formatting & validation | [Docs](https://worldkit.dev/docs/phone) |
-| [`@worldkit/timezone`](https://www.npmjs.com/package/@worldkit/timezone) | 400+ timezones with UTC offsets | [Docs](https://worldkit.dev/docs/timezone) |
-| [`@worldkit/languages`](https://www.npmjs.com/package/@worldkit/languages) | ISO 639-1 languages dataset | [Docs](https://worldkit.dev/docs/languages) |
-| [`@worldkit/flags`](https://www.npmjs.com/package/@worldkit/flags) | Unicode flag emojis & SVG flag helpers | [Docs](https://worldkit.dev/docs/flags) |
-| [`@worldkit/validators`](https://www.npmjs.com/package/@worldkit/validators) | Phone, EU VAT & postal validators | [Docs](https://worldkit.dev/docs/validators) |
-| [`@worldkit/formatters`](https://www.npmjs.com/package/@worldkit/formatters) | Currency, address & phone formatters | [Docs](https://worldkit.dev/docs/formatters) |
-| [`@worldkit/postal`](https://www.npmjs.com/package/@worldkit/postal) | Postal code format regexes | [Docs](https://worldkit.dev/docs/postal) |
-| [`@worldkit/search`](https://www.npmjs.com/package/@worldkit/search) | Multi-entity fuzzy search (<3ms) | [Docs](https://worldkit.dev/docs/search) |
-| [`@worldkit/react`](https://www.npmjs.com/package/@worldkit/react) | React select dropdown components | [Docs](https://worldkit.dev/docs/react) |
-| [`@worldkit/cli`](https://www.npmjs.com/package/@worldkit/cli) | Terminal CLI search utility | [Docs](https://worldkit.dev/docs/cli) |
+| [`@worldkit/countries`](https://www.npmjs.com/package/@worldkit/countries) | 250+ countries dataset & ISO2/ISO3 lookup | [Docs](https://worldkit.in/docs/countries) |
+| [`@worldkit/currencies`](https://www.npmjs.com/package/@worldkit/currencies) | 160+ ISO-4217 currencies & symbols | [Docs](https://worldkit.in/docs/currencies) |
+| [`@worldkit/cities`](https://www.npmjs.com/package/@worldkit/cities) | World cities filtered by country | [Docs](https://worldkit.in/docs/cities) |
+| [`@worldkit/states`](https://www.npmjs.com/package/@worldkit/states) | 4,000+ states, provinces & subdivisions | [Docs](https://worldkit.in/docs/states) |
+| [`@worldkit/phone`](https://www.npmjs.com/package/@worldkit/phone) | E.164 phone formatting & validation | [Docs](https://worldkit.in/docs/phone) |
+| [`@worldkit/timezone`](https://www.npmjs.com/package/@worldkit/timezone) | 400+ timezones with UTC offsets | [Docs](https://worldkit.in/docs/timezone) |
+| [`@worldkit/languages`](https://www.npmjs.com/package/@worldkit/languages) | ISO 639-1 languages dataset | [Docs](https://worldkit.in/docs/languages) |
+| [`@worldkit/flags`](https://www.npmjs.com/package/@worldkit/flags) | Unicode flag emojis & SVG flag helpers | [Docs](https://worldkit.in/docs/flags) |
+| [`@worldkit/validators`](https://www.npmjs.com/package/@worldkit/validators) | Phone, EU VAT & postal validators | [Docs](https://worldkit.in/docs/validators) |
+| [`@worldkit/formatters`](https://www.npmjs.com/package/@worldkit/formatters) | Currency, address & phone formatters | [Docs](https://worldkit.in/docs/formatters) |
+| [`@worldkit/postal`](https://www.npmjs.com/package/@worldkit/postal) | Postal code format regexes | [Docs](https://worldkit.in/docs/postal) |
+| [`@worldkit/search`](https://www.npmjs.com/package/@worldkit/search) | Multi-entity fuzzy search (<3ms) | [Docs](https://worldkit.in/docs/search) |
+| [`@worldkit/react`](https://www.npmjs.com/package/@worldkit/react) | React select dropdown components | [Docs](https://worldkit.in/docs/react) |
+| [`@worldkit/cli`](https://www.npmjs.com/package/@worldkit/cli) | Terminal CLI search utility | [Docs](https://worldkit.in/docs/cli) |
 
 ---
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

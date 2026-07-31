@@ -11,6 +11,10 @@ jobs:
     name: Build & Test @worldkit
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -18,14 +22,17 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: pnpm
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify LICENSE file exists
+        run: test -f LICENSE || (echo "::error::LICENSE file is missing!" && exit 1)
 
       - name: Run Linter
         run: pnpm lint
@@ -38,3 +45,14 @@ jobs:
 
       - name: Build Monorepo Packages
         run: pnpm build
+
+      - name: Verify all packages have license field
+        run: |
+          for pkg in packages/*/package.json; do
+            license=$(node -e "console.log(require('./$pkg').license || '')")
+            if [ -z "$license" ]; then
+              echo "::error::Missing license in $pkg"
+              exit 1
+            fi
+            echo "✓ $pkg → $license"
+          done

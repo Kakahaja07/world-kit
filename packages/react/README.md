@@ -8,7 +8,7 @@ Pre-built React select components and interactive documentation layout for World
 
 Zero-config, accessible React dropdown components for countries, states, cities, timezones, and currencies.
 
-📚 **Full Documentation**: [https://worldkit.dev/docs/react](https://worldkit.dev/docs/react)
+📚 **Full Documentation**: [https://worldkit.in/docs/react](https://worldkit.in/docs/react)
 
 ---
 
@@ -146,4 +146,4 @@ Explore the rest of the **WorldKit** ecosystem:
 
 ## 📜 License
 
-MIT © [WorldKit](https://worldkit.dev)
+MIT © [WorldKit](https://worldkit.in)

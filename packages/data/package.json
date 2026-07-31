@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/data",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Compressed and normalized global datasets for @worldkit",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -44,5 +44,13 @@
     "geodata",
     "i18n",
     "developer-tools"
-  ]
+  ],
+  "license": "MIT",
+  "homepage": "https://worldkit.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git",
+    "directory": "packages/data"
+  },
+  "author": "WorldKit <hello@worldkit.in>"
 }

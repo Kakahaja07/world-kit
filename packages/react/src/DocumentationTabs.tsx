@@ -1,10 +1,20 @@
-import React, { useState } from "react";
-import { country, countries } from "@worldkit/countries";
-import { currency, currencies } from "@worldkit/currencies";
-import { search } from "@worldkit/search";
-import { validatePhone, validatePostalCode, validateVat } from "@worldkit/validators";
+import { countries, country } from "@worldkit/countries";
+import { currencies, currency } from "@worldkit/currencies";
 import { formatCurrency, formatPhone } from "@worldkit/formatters";
-import { CountrySelect, CurrencySelect, StateSelect, CitySelect, TimezoneSelect } from "./index";
+import { search } from "@worldkit/search";
+import {
+  validatePhone,
+  validatePostalCode,
+  validateVat,
+} from "@worldkit/validators";
+import React, { useState } from "react";
+import {
+  CitySelect,
+  CountrySelect,
+  CurrencySelect,
+  StateSelect,
+  TimezoneSelect,
+} from "./index";
 
 export interface DocumentationTabsProps {
   defaultTab?: "cloudflare" | "core" | "react" | "search" | "validators";
@@ -17,8 +27,10 @@ export function DocumentationTabs({
   className = "",
   theme = "dark",
 }: DocumentationTabsProps) {
-  const [activeTab, setActiveTab] = useState<"cloudflare" | "core" | "react" | "search" | "validators">(defaultTab);
-  
+  const [activeTab, setActiveTab] = useState<
+    "cloudflare" | "core" | "react" | "search" | "validators"
+  >(defaultTab);
+
   // Interactive Simulator States
   // Cloudflare Worker Sim
   const [cfCountry, setCfCountry] = useState<string>("JP");
@@ -51,24 +63,38 @@ export function DocumentationTabs({
   // Compute Search Sim results
   const searchResults = search(searchQuery, { limit: 8 });
 
-  const containerBg = isDark ? "bg-slate-900 text-slate-100 border-slate-800" : "bg-white text-slate-900 border-slate-200";
-  const navBg = isDark ? "bg-slate-950/80 border-slate-800" : "bg-slate-100 border-slate-200";
+  const containerBg = isDark
+    ? "bg-slate-900 text-slate-100 border-slate-800"
+    : "bg-white text-slate-900 border-slate-200";
+  const navBg = isDark
+    ? "bg-slate-950/80 border-slate-800"
+    : "bg-slate-100 border-slate-200";
   const activeTabClass = isDark
     ? "bg-cyan-500/20 text-cyan-400 border-cyan-500 font-semibold"
     : "bg-white text-cyan-700 border-cyan-600 font-semibold shadow-sm";
   const inactiveTabClass = isDark
     ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
     : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60";
-  const cardBg = isDark ? "bg-slate-950/60 border-slate-800" : "bg-slate-50 border-slate-200";
-  const codeBg = isDark ? "bg-slate-950 text-cyan-300 border-slate-800" : "bg-slate-900 text-cyan-300 border-slate-800";
+  const cardBg = isDark
+    ? "bg-slate-950/60 border-slate-800"
+    : "bg-slate-50 border-slate-200";
+  const codeBg = isDark
+    ? "bg-slate-950 text-cyan-300 border-slate-800"
+    : "bg-slate-900 text-cyan-300 border-slate-800";
 
   return (
-    <div className={`w-full rounded-xl border shadow-xl overflow-hidden font-sans ${containerBg} ${className}`}>
+    <div
+      className={`w-full rounded-xl border shadow-xl overflow-hidden font-sans ${containerBg} ${className}`}
+    >
       {/* HEADER / NAVIGATION BAR */}
-      <div className={`flex flex-wrap items-center justify-between px-4 py-3 border-b ${navBg}`}>
+      <div
+        className={`flex flex-wrap items-center justify-between px-4 py-3 border-b ${navBg}`}
+      >
         <div className="flex items-center space-x-2">
           <span className="flex h-3 w-3 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span className="font-bold tracking-tight text-sm uppercase">WorldKit Documentation & Showcase</span>
+          <span className="font-bold tracking-tight text-sm uppercase">
+            WorldKit Documentation & Showcase
+          </span>
         </div>
         <div className="flex flex-wrap gap-1 mt-2 sm:mt-0">
           <button
@@ -124,7 +150,10 @@ export function DocumentationTabs({
                 <span>⚡ Cloudflare Workers & Edge Runtime Integration</span>
               </h3>
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                WorldKit has zero node-native dependencies (`fs`, `net`, `path`). It runs natively inside Cloudflare Workers, Vercel Edge, Deno, and Bun with <strong>O(1) lookups</strong> and zero cold-start delay.
+                WorldKit has zero node-native dependencies (`fs`, `net`,
+                `path`). It runs natively inside Cloudflare Workers, Vercel
+                Edge, Deno, and Bun with <strong>O(1) lookups</strong> and zero
+                cold-start delay.
               </p>
             </div>
 
@@ -133,10 +162,14 @@ export function DocumentationTabs({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
                   <span>worker.ts (Cloudflare Workers)</span>
-                  <span className="text-emerald-400">Zero Latency • Edge Ready</span>
+                  <span className="text-emerald-400">
+                    Zero Latency • Edge Ready
+                  </span>
                 </div>
-                <pre className={`p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border ${codeBg}`}>
-{`import { country, currency, validatePhone, formatPhone } from "@worldkit/core";
+                <pre
+                  className={`p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border ${codeBg}`}
+                >
+                  {`import { country, currency, validatePhone, formatPhone } from "@worldkit/core";
 
 export default {
   async fetch(request: Request): Promise<Response> {
@@ -211,22 +244,22 @@ export default {
                       Worker Edge JSON Output:
                     </span>
                     <pre className="p-3 rounded bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-400 overflow-x-auto">
-{JSON.stringify(
-  {
-    cfCountry,
-    name: cfCountryObj?.name,
-    nativeName: cfCountryObj?.nativeName,
-    flag: cfCountryObj?.emoji,
-    currency: cfCurrObj?.code,
-    symbol: cfCurrObj?.symbol,
-    phoneCode: `+${cfCountryObj?.phone}`,
-    phoneValid: cfPhoneValid,
-    formattedPhone: cfPhoneFormatted,
-    executionTimeMs: "< 0.05ms"
-  },
-  null,
-  2
-)}
+                      {JSON.stringify(
+                        {
+                          cfCountry,
+                          name: cfCountryObj?.name,
+                          nativeName: cfCountryObj?.nativeName,
+                          flag: cfCountryObj?.emoji,
+                          currency: cfCurrObj?.code,
+                          symbol: cfCurrObj?.symbol,
+                          phoneCode: `+${cfCountryObj?.phone}`,
+                          phoneValid: cfPhoneValid,
+                          formattedPhone: cfPhoneFormatted,
+                          executionTimeMs: "< 0.05ms",
+                        },
+                        null,
+                        2,
+                      )}
                     </pre>
                   </div>
                 </div>
@@ -239,47 +272,74 @@ export default {
         {activeTab === "core" && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h3 className="text-lg font-bold text-cyan-400">🚀 `@worldkit/core` & Modular Packages</h3>
+              <h3 className="text-lg font-bold text-cyan-400">
+                🚀 `@worldkit/core` & Modular Packages
+              </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Import from `@worldkit/core` or pick individual tree-shakeable packages like `@worldkit/countries` or `@worldkit/currencies`.
+                Import from `@worldkit/core` or pick individual tree-shakeable
+                packages like `@worldkit/countries` or `@worldkit/currencies`.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className={`p-4 rounded-lg border space-y-2 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">1. Country Lookup (`country`)</h4>
-                <p className="text-slate-400 text-[11px]">Lookup by ISO2 ("US"), ISO3 ("USA"), or full name ("Germany").</p>
-                <pre className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}>
-{`import { country } from "@worldkit/countries";
+                <h4 className="font-bold text-slate-200 font-mono">
+                  1. Country Lookup (`country`)
+                </h4>
+                <p className="text-slate-400 text-[11px]">
+                  Lookup by ISO2 ("US"), ISO3 ("USA"), or full name ("Germany").
+                </p>
+                <pre
+                  className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}
+                >
+                  {`import { country } from "@worldkit/countries";
 const jp = country("JP");
 // { iso2: "JP", name: "Japan", currency: "JPY", phone: "81", emoji: "🇯🇵" }`}
                 </pre>
               </div>
 
               <div className={`p-4 rounded-lg border space-y-2 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">2. Currency Data (`currency`)</h4>
-                <p className="text-slate-400 text-[11px]">Get currency info by code ("EUR") or country ("DE").</p>
-                <pre className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}>
-{`import { currency, currencyByCountry } from "@worldkit/currencies";
+                <h4 className="font-bold text-slate-200 font-mono">
+                  2. Currency Data (`currency`)
+                </h4>
+                <p className="text-slate-400 text-[11px]">
+                  Get currency info by code ("EUR") or country ("DE").
+                </p>
+                <pre
+                  className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}
+                >
+                  {`import { currency, currencyByCountry } from "@worldkit/currencies";
 const eur = currency("EUR");
 const inr = currencyByCountry("IN");`}
                 </pre>
               </div>
 
               <div className={`p-4 rounded-lg border space-y-2 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">3. States & Subdivisions (`states`)</h4>
-                <p className="text-slate-400 text-[11px]">Fetch states/provinces filtered by country ISO2 code.</p>
-                <pre className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}>
-{`import { states } from "@worldkit/states";
+                <h4 className="font-bold text-slate-200 font-mono">
+                  3. States & Subdivisions (`states`)
+                </h4>
+                <p className="text-slate-400 text-[11px]">
+                  Fetch states/provinces filtered by country ISO2 code.
+                </p>
+                <pre
+                  className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}
+                >
+                  {`import { states } from "@worldkit/states";
 const usStates = states("US"); // [{ name: "California", code: "CA" }, ...]`}
                 </pre>
               </div>
 
               <div className={`p-4 rounded-lg border space-y-2 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">4. Timezones (`timezones`)</h4>
-                <p className="text-slate-400 text-[11px]">Retrieve UTC offsets and timezone mappings for 400+ zones.</p>
-                <pre className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}>
-{`import { utcOffset } from "@worldkit/timezone";
+                <h4 className="font-bold text-slate-200 font-mono">
+                  4. Timezones (`timezones`)
+                </h4>
+                <p className="text-slate-400 text-[11px]">
+                  Retrieve UTC offsets and timezone mappings for 400+ zones.
+                </p>
+                <pre
+                  className={`p-2.5 rounded text-[11px] font-mono overflow-x-auto ${codeBg}`}
+                >
+                  {`import { utcOffset } from "@worldkit/timezone";
 const offset = utcOffset("Asia/Tokyo"); // "+09:00"`}
                 </pre>
               </div>
@@ -291,9 +351,12 @@ const offset = utcOffset("Asia/Tokyo"); // "+09:00"`}
         {activeTab === "react" && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h3 className="text-lg font-bold text-cyan-400">⚛️ `@worldkit/react` UI Components</h3>
+              <h3 className="text-lg font-bold text-cyan-400">
+                ⚛️ `@worldkit/react` UI Components
+              </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Zero-config, styled or unstyled React dropdowns for countries, states, cities, timezones, and currencies.
+                Zero-config, styled or unstyled React dropdowns for countries,
+                states, cities, timezones, and currencies.
               </p>
             </div>
 
@@ -363,9 +426,13 @@ const offset = utcOffset("Asia/Tokyo"); // "+09:00"`}
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-mono text-slate-400">JSX Example:</span>
-                <pre className={`p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border ${codeBg}`}>
-{`import {
+                <span className="text-xs font-mono text-slate-400">
+                  JSX Example:
+                </span>
+                <pre
+                  className={`p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border ${codeBg}`}
+                >
+                  {`import {
   CountrySelect,
   StateSelect,
   CitySelect,
@@ -401,9 +468,12 @@ export function AddressForm() {
         {activeTab === "search" && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h3 className="text-lg font-bold text-cyan-400">🔍 `@worldkit/search` Engine</h3>
+              <h3 className="text-lg font-bold text-cyan-400">
+                🔍 `@worldkit/search` Engine
+              </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Unified fuzzy multi-entity search engine (&lt; 3ms query time) across countries, currencies, cities, and languages.
+                Unified fuzzy multi-entity search engine (&lt; 3ms query time)
+                across countries, currencies, cities, and languages.
               </p>
             </div>
 
@@ -459,17 +529,24 @@ export function AddressForm() {
         {activeTab === "validators" && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h3 className="text-lg font-bold text-cyan-400">🛡️ Validation & Formatting Utilities</h3>
+              <h3 className="text-lg font-bold text-cyan-400">
+                🛡️ Validation & Formatting Utilities
+              </h3>
               <p className="text-xs text-slate-400 mt-1">
-                E.164 phone validation, EU VAT verification, postal code rule matching, and currency formatting.
+                E.164 phone validation, EU VAT verification, postal code rule
+                matching, and currency formatting.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
               <div className={`p-4 rounded-lg border space-y-3 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">Phone Number Validation & Formatting</h4>
+                <h4 className="font-bold text-slate-200 font-mono">
+                  Phone Number Validation & Formatting
+                </h4>
                 <div>
-                  <label className="block text-slate-400 text-[11px] mb-1">Phone Number:</label>
+                  <label className="block text-slate-400 text-[11px] mb-1">
+                    Phone Number:
+                  </label>
                   <input
                     type="text"
                     value={valPhone}
@@ -478,32 +555,50 @@ export function AddressForm() {
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 text-[11px] mb-1">Country Iso2:</label>
+                  <label className="block text-slate-400 text-[11px] mb-1">
+                    Country Iso2:
+                  </label>
                   <input
                     type="text"
                     value={valCountry}
-                    onChange={(e) => setValCountry(e.target.value.toUpperCase())}
+                    onChange={(e) =>
+                      setValCountry(e.target.value.toUpperCase())
+                    }
                     className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-slate-100 font-mono"
                   />
                 </div>
                 <div className="p-3 rounded bg-slate-950 border border-slate-800 font-mono text-[11px] space-y-1">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Valid E.164:</span>
-                    <span className={validatePhone(valPhone, valCountry) ? "text-emerald-400 font-bold" : "text-rose-400 font-bold"}>
-                      {validatePhone(valPhone, valCountry) ? "✓ Valid" : "✗ Invalid"}
+                    <span
+                      className={
+                        validatePhone(valPhone, valCountry)
+                          ? "text-emerald-400 font-bold"
+                          : "text-rose-400 font-bold"
+                      }
+                    >
+                      {validatePhone(valPhone, valCountry)
+                        ? "✓ Valid"
+                        : "✗ Invalid"}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Formatted:</span>
-                    <span className="text-cyan-300 font-bold">{formatPhone(valPhone, valCountry)}</span>
+                    <span className="text-cyan-300 font-bold">
+                      {formatPhone(valPhone, valCountry)}
+                    </span>
                   </div>
                 </div>
               </div>
 
               <div className={`p-4 rounded-lg border space-y-3 ${cardBg}`}>
-                <h4 className="font-bold text-slate-200 font-mono">Postal Code & VAT Validation</h4>
+                <h4 className="font-bold text-slate-200 font-mono">
+                  Postal Code & VAT Validation
+                </h4>
                 <div>
-                  <label className="block text-slate-400 text-[11px] mb-1">Postal Code ({valCountry}):</label>
+                  <label className="block text-slate-400 text-[11px] mb-1">
+                    Postal Code ({valCountry}):
+                  </label>
                   <input
                     type="text"
                     value={valPostal}
@@ -511,11 +606,16 @@ export function AddressForm() {
                     className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-slate-100 font-mono"
                   />
                   <span className="text-[10px] font-mono text-slate-400 mt-1 block">
-                    Valid: {validatePostalCode(valPostal, valCountry) ? "✓ Yes" : "✗ No"}
+                    Valid:{" "}
+                    {validatePostalCode(valPostal, valCountry)
+                      ? "✓ Yes"
+                      : "✗ No"}
                   </span>
                 </div>
                 <div>
-                  <label className="block text-slate-400 text-[11px] mb-1">VAT Number:</label>
+                  <label className="block text-slate-400 text-[11px] mb-1">
+                    VAT Number:
+                  </label>
                   <input
                     type="text"
                     value={valVat}
@@ -523,13 +623,17 @@ export function AddressForm() {
                     className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-slate-100 font-mono"
                   />
                   <span className="text-[10px] font-mono text-slate-400 mt-1 block">
-                    Valid VAT: {validateVat(valVat) ? "✓ Valid EU VAT" : "✗ Invalid"}
+                    Valid VAT:{" "}
+                    {validateVat(valVat) ? "✓ Valid EU VAT" : "✗ Invalid"}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] font-mono text-slate-400">Currency Formatting Example:</span>
+                  <span className="block text-[11px] font-mono text-slate-400">
+                    Currency Formatting Example:
+                  </span>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-emerald-400 text-xs mt-1">
-                    {formatCurrency(1299.99, "USD", "en-US")} / {formatCurrency(1299.99, "EUR", "de-DE")}
+                    {formatCurrency(1299.99, "USD", "en-US")} /{" "}
+                    {formatCurrency(1299.99, "EUR", "de-DE")}
                   </div>
                 </div>
               </div>

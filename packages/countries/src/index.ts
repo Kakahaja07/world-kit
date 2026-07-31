@@ -2,9 +2,9 @@ import {
   COMPACT_COUNTRIES,
   CONTINENTS,
   CURRENCIES_LIST,
+  type CompactCountry,
   LANGUAGES_LIST,
   TIMEZONES_LIST,
-  type CompactCountry,
 } from "@worldkit/data";
 import type { Country } from "./types";
 
@@ -18,8 +18,12 @@ const weekStartMap: Record<number, "monday" | "sunday" | "saturday"> = {
 
 function inflateCountry(c: CompactCountry): Country {
   const curr = CURRENCIES_LIST[c.c] || { code: "", name: "", symbol: "" };
-  const langs = c.l.map((idx) => LANGUAGES_LIST[idx]?.code || "").filter(Boolean);
-  const tzs = c.tz.map((idx) => TIMEZONES_LIST[idx]?.name || "").filter(Boolean);
+  const langs = c.l
+    .map((idx) => LANGUAGES_LIST[idx]?.code || "")
+    .filter(Boolean);
+  const tzs = c.tz
+    .map((idx) => TIMEZONES_LIST[idx]?.name || "")
+    .filter(Boolean);
 
   return {
     id: c.i,

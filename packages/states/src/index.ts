@@ -19,10 +19,13 @@ export function states(countryIso2?: string): State[] {
 /**
  * Lookup state by country code and state code or name.
  */
-export function state(countryIso2: string, stateCodeOrName: string): State | undefined {
+export function state(
+  countryIso2: string,
+  stateCodeOrName: string,
+): State | undefined {
   const list = states(countryIso2);
   const query = stateCodeOrName.trim().toLowerCase();
   return list.find(
-    (s) => s.code.toLowerCase() === query || s.name.toLowerCase() === query
+    (s) => s.code.toLowerCase() === query || s.name.toLowerCase() === query,
   );
 }

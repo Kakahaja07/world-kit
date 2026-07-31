@@ -20,13 +20,18 @@ export interface SearchOptions {
 /**
  * Fast search (< 3ms target) across countries, currencies, cities, and languages.
  */
-export function search(query: string, options: SearchOptions = {}): SearchResult[] {
+export function search(
+  query: string,
+  options: SearchOptions = {},
+): SearchResult[] {
   if (!query || typeof query !== "string") return [];
   const q = query.trim().toLowerCase();
   if (!q) return [];
 
   const limit = options.limit ?? 20;
-  const targetTypes = new Set(options.types ?? ["country", "currency", "city", "language"]);
+  const targetTypes = new Set(
+    options.types ?? ["country", "currency", "city", "language"],
+  );
   const results: SearchResult[] = [];
 
   // Search Countries

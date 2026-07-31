@@ -1,11 +1,12 @@
-import React from "react";
 import { cities } from "@worldkit/cities";
 import { countries } from "@worldkit/countries";
 import { currencies } from "@worldkit/currencies";
-import { states } from "@worldkit/states";
 import { TIMEZONES_LIST } from "@worldkit/data";
+import { states } from "@worldkit/states";
+import type React from "react";
 
-export interface BaseSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface BaseSelectProps
+  extends React.SelectHTMLAttributes<HTMLSelectElement> {
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   placeholder?: string;
@@ -27,7 +28,8 @@ export function CountrySelect({
       {placeholder && <option value="">{placeholder}</option>}
       {allCountries.map((c) => (
         <option key={c.iso2} value={c.iso2}>
-          {showFlag ? `${c.emoji} ` : ""}{c.name} ({c.iso2})
+          {showFlag ? `${c.emoji} ` : ""}
+          {c.name} ({c.iso2})
         </option>
       ))}
     </select>
@@ -116,4 +118,3 @@ export function CurrencySelect({
 }
 
 export * from "./DocumentationTabs";
-

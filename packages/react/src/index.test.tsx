@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
 import React from "react";
-import { CountrySelect, CurrencySelect, TimezoneSelect, StateSelect, CitySelect, DocumentationTabs } from "./index";
+import { describe, expect, it } from "vitest";
+import {
+  CitySelect,
+  CountrySelect,
+  CurrencySelect,
+  DocumentationTabs,
+  StateSelect,
+  TimezoneSelect,
+} from "./index";
 
 describe("@worldkit/react components", () => {
   it("should render CountrySelect element structure without throwing", () => {

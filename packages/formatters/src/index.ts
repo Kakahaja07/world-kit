@@ -18,8 +18,12 @@ export interface AddressInput {
 export function formatAddress(address: AddressInput): string {
   if (!address) return "";
 
-  const streetLine = [address.street, address.street2].filter(Boolean).join(", ");
-  const cityStateZip = [address.city, address.state, address.postalCode].filter(Boolean).join(" ");
+  const streetLine = [address.street, address.street2]
+    .filter(Boolean)
+    .join(", ");
+  const cityStateZip = [address.city, address.state, address.postalCode]
+    .filter(Boolean)
+    .join(" ");
 
   let countryName = address.country || "";
   if (countryName.length === 2) {
@@ -37,7 +41,7 @@ export function formatAddress(address: AddressInput): string {
 export function formatCurrency(
   amount: number,
   currencyCode = "USD",
-  locale = "en-US"
+  locale = "en-US",
 ): string {
   try {
     return new Intl.NumberFormat(locale, {

@@ -27,7 +27,9 @@ function run() {
       console.log("\nISO2 | Flag | Country Name | Currency | Phone");
       console.log("-".repeat(50));
       for (const c of list) {
-        console.log(`${c.iso2}   | ${c.emoji}   | ${c.name.padEnd(20)} | ${c.currency}    | +${c.phone}`);
+        console.log(
+          `${c.iso2}   | ${c.emoji}   | ${c.name.padEnd(20)} | ${c.currency}    | +${c.phone}`,
+        );
       }
       break;
     }
@@ -43,7 +45,9 @@ function run() {
     case "info": {
       const query = args[1];
       if (!query) {
-        console.error("Error: Please provide a country code or name. Example: world info US");
+        console.error(
+          "Error: Please provide a country code or name. Example: world info US",
+        );
         process.exit(1);
       }
       const c = world.country(query);
@@ -54,8 +58,12 @@ function run() {
         console.log(`Name:        ${c.name} (${c.nativeName})`);
         console.log(`ISO2 / ISO3: ${c.iso2} / ${c.iso3}`);
         console.log(`Capital:     ${c.capital}`);
-        console.log(`Continent:   ${c.continent} (${c.region} / ${c.subregion})`);
-        console.log(`Currency:    ${c.currency} (${c.currencySymbol} ${c.currencyName})`);
+        console.log(
+          `Continent:   ${c.continent} (${c.region} / ${c.subregion})`,
+        );
+        console.log(
+          `Currency:    ${c.currency} (${c.currencySymbol} ${c.currencyName})`,
+        );
         console.log(`Phone Code:  +${c.phone}`);
         console.log(`Timezones:   ${c.timezones.join(", ")}`);
         console.log(`Emoji Flag:  ${c.emoji}`);
@@ -65,14 +73,18 @@ function run() {
     case "search": {
       const query = args.slice(1).join(" ");
       if (!query) {
-        console.error("Error: Please provide a search query. Example: world search india");
+        console.error(
+          "Error: Please provide a search query. Example: world search india",
+        );
         process.exit(1);
       }
       const results = world.search(query);
       console.log(`\nSearch results for "${query}" (${results.length} found):`);
       console.log("-".repeat(50));
       for (const r of results) {
-        console.log(`[${r.type.toUpperCase()}] ${r.name} (${r.code || r.id}) - Score: ${r.score}`);
+        console.log(
+          `[${r.type.toUpperCase()}] ${r.name} (${r.code || r.id}) - Score: ${r.score}`,
+        );
       }
       break;
     }
@@ -80,7 +92,9 @@ function run() {
       const phoneNum = args[1];
       const countryIso = args[2];
       if (!phoneNum) {
-        console.error("Error: Please provide a phone number. Example: world validate-phone +919876543210 IN");
+        console.error(
+          "Error: Please provide a phone number. Example: world validate-phone +919876543210 IN",
+        );
         process.exit(1);
       }
       const isValid = world.validatePhone(phoneNum, countryIso);

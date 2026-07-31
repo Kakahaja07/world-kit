@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { world } from "@worldkit/core";
+import { describe, expect, it } from "vitest";
 
 describe("@worldkit/cli helpers", () => {
   it("should query data backing CLI commands accurately", () => {

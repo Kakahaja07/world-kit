@@ -11,7 +11,10 @@ export function postalRegex(countryIso2: string): string {
 /**
  * Validates a postal / ZIP code against country format regex.
  */
-export function validatePostalCode(countryIso2: string, postalCode: string): boolean {
+export function validatePostalCode(
+  countryIso2: string,
+  postalCode: string,
+): boolean {
   if (!countryIso2 || !postalCode) return false;
   const pattern = postalRegex(countryIso2);
   if (!pattern) return true; // If country has no specific format required, accept string

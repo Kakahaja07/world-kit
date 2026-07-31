@@ -1,15 +1,28 @@
-import { city, cities } from "@worldkit/cities";
+import { cities, city } from "@worldkit/cities";
 import { countries, country, countryByName, exists } from "@worldkit/countries";
-import { currency, currencies, currencyByCountry, currencySymbol } from "@worldkit/currencies";
+import {
+  currencies,
+  currency,
+  currencyByCountry,
+  currencySymbol,
+} from "@worldkit/currencies";
 import { flagEmoji, flagSvg } from "@worldkit/flags";
-import { formatAddress, formatCurrency, formatPhone } from "@worldkit/formatters";
+import {
+  formatAddress,
+  formatCurrency,
+  formatPhone,
+} from "@worldkit/formatters";
 import { language, languages } from "@worldkit/languages";
 import { mobileLength, phoneCode, validatePhone } from "@worldkit/phone";
 import { postalRegex, validatePostalCode } from "@worldkit/postal";
 import { search } from "@worldkit/search";
 import { state, states } from "@worldkit/states";
 import { timezones, utcOffset } from "@worldkit/timezone";
-import { validateCountry, validateCurrency, validateVat } from "@worldkit/validators";
+import {
+  validateCountry,
+  validateCurrency,
+  validateVat,
+} from "@worldkit/validators";
 
 export * from "@worldkit/cities";
 export * from "@worldkit/countries";

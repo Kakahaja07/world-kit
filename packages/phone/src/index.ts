@@ -22,7 +22,8 @@ export function mobileLength(countryIso2: string): number | undefined {
 export function validatePhone(phone: string, countryIso2?: string): boolean {
   if (!phone) return false;
   const digitsOnly = phone.replace(/\D/g, "");
-  if (!digitsOnly || digitsOnly.length < 5 || digitsOnly.length > 15) return false;
+  if (!digitsOnly || digitsOnly.length < 5 || digitsOnly.length > 15)
+    return false;
 
   if (countryIso2) {
     const c = country(countryIso2);

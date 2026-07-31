@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accessible React dropdown components for global data selection",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/formatters",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unified formatters for phone numbers, postal addresses, and localized currencies",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

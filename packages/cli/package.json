@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Command-line interface for @worldkit data lookup",
   "bin": {
     "world": "./dist/index.js"

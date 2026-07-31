@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/flags",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modular flag emoji generator and SVG assets provider",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

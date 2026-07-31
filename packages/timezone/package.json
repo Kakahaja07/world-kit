@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/timezone",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modular timezone lookup and UTC offset functions",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

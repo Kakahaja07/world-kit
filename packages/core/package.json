@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The modern global data toolkit for JavaScript & TypeScript - Core package",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

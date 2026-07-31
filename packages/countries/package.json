@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/countries",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modular country data and lookup functions",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

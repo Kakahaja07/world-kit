@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/phone",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modular phone codes, length verification, and formatting",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

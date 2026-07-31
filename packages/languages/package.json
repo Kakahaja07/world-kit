@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/languages",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modular language data and lookup functions",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

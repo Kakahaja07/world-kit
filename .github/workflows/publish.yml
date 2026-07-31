@@ -1,6 +1,8 @@
 name: Publish to NPM
 
 on:
+  push:
+    branches: [main, master]
   release:
     types: [published]
   workflow_dispatch:
@@ -12,17 +14,29 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify NPM auth and scope access
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::NPM_TOKEN secret is empty or missing. Check the secret name matches 'NPM_TOKEN'."
+            exit 1
+          fi
+          echo "Authenticated to npm as: $(npm whoami)"
+          echo "Access to @worldkit org (informational, non-fatal):"
+          npm org ls worldkit || echo "Could not list org - token may lack Organizations:read. Not fatal for publishing."
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile

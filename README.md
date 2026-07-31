@@ -3,13 +3,40 @@
 [![npm version](https://img.shields.io/npm/v/@worldkit/core.svg?style=flat-square&color=00c853)](https://www.npmjs.com/package/@worldkit/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Cloudflare Workers Ready](https://img.shields.io/badge/Cloudflare%20Workers-100%25%20Compatible-F38020?style=flat-square&logo=cloudflare)](https://workers.cloudflare.com/)
-[![Edge Runtime](https://img.shields.io/badge/Edge%20Runtime-Vercel%20%7C%20Deno%20%7C%20Bun-000000?style=flat-square)](https://edge.worldkit.dev)
+[![Edge Runtime](https://img.shields.io/badge/Edge%20Runtime-Vercel%20%7C%20Deno%20%7C%20Bun-000000?style=flat-square)](https://worldkit.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%20100%25-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tree Shakeable](https://img.shields.io/badge/Tree%20Shakeable-O(1)%20Lookup-764ABC?style=flat-square)]()
 
 **WorldKit** is the modern, ultra-fast, zero-dependency global data toolkit for **JavaScript, TypeScript, Cloudflare Workers, Edge Runtimes, React, and Node.js**.
 
-It provides instant $O(1)$ lookups for countries, currencies, cities, states/subdivisions, timezones, languages, flags, E.164 phone formatting & validation, EU VAT verification, postal code regexes, and a unified multi-entity search engine (&lt; 3ms).
+It provides instant $O(1)$ lookups for countries, currencies, cities, states/subdivisions, timezones, languages, flags, E.164 phone formatting & validation, EU VAT verification, postal code regexes, and a unified multi-entity search engine (< 3ms).
+
+📚 **Full Documentation**: [https://worldkit.dev](https://worldkit.dev)
+
+---
+
+## 📦 Ecosystem Packages
+
+Every package in WorldKit is designed to be standalone, tree-shakeable, and independently installable:
+
+| Package | Version | Description | Package README | Full Docs |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`@worldkit/core`](/packages/core)** | `1.0.0` | Unified facade for all WorldKit functions | [README](/packages/core/README.md) | [Docs](https://worldkit.dev/docs/core) |
+| **[`@worldkit/countries`](/packages/countries)** | `1.0.0` | 250+ Countries & Territories with ISO2/ISO3 lookups | [README](/packages/countries/README.md) | [Docs](https://worldkit.dev/docs/countries) |
+| **[`@worldkit/currencies`](/packages/currencies)** | `1.0.0` | 160+ ISO-4217 Currencies with symbols & country mapping | [README](/packages/currencies/README.md) | [Docs](https://worldkit.dev/docs/currencies) |
+| **[`@worldkit/cities`](/packages/cities)** | `1.0.0` | Major world cities filtered by country ISO2 | [README](/packages/cities/README.md) | [Docs](https://worldkit.dev/docs/cities) |
+| **[`@worldkit/states`](/packages/states)** | `1.0.0` | 4,000+ States, Provinces & Subdivisions | [README](/packages/states/README.md) | [Docs](https://worldkit.dev/docs/states) |
+| **[`@worldkit/timezone`](/packages/timezone)** | `1.0.0` | 400+ Timezones with UTC offsets | [README](/packages/timezone/README.md) | [Docs](https://worldkit.dev/docs/timezone) |
+| **[`@worldkit/languages`](/packages/languages)** | `1.0.0` | 180+ ISO 639-1 languages with native names | [README](/packages/languages/README.md) | [Docs](https://worldkit.dev/docs/languages) |
+| **[`@worldkit/phone`](/packages/phone)** | `1.0.0` | E.164 dial codes & length validation rules | [README](/packages/phone/README.md) | [Docs](https://worldkit.dev/docs/phone) |
+| **[`@worldkit/postal`](/packages/postal)** | `1.0.0` | Postal code regex patterns by country | [README](/packages/postal/README.md) | [Docs](https://worldkit.dev/docs/postal) |
+| **[`@worldkit/validators`](/packages/validators)** | `1.0.0` | Phone, EU VAT, Postal Code, Country & Currency validators | [README](/packages/validators/README.md) | [Docs](https://worldkit.dev/docs/validators) |
+| **[`@worldkit/formatters`](/packages/formatters)** | `1.0.0` | Currency, Address, and E.164 Phone formatters | [README](/packages/formatters/README.md) | [Docs](https://worldkit.dev/docs/formatters) |
+| **[`@worldkit/flags`](/packages/flags)** | `1.0.0` | Emoji flags & SVG flag helpers | [README](/packages/flags/README.md) | [Docs](https://worldkit.dev/docs/flags) |
+| **[`@worldkit/search`](/packages/search)** | `1.0.0` | Unified multi-entity search engine (< 3ms) | [README](/packages/search/README.md) | [Docs](https://worldkit.dev/docs/search) |
+| **[`@worldkit/react`](/packages/react)** | `1.0.0` | React select components & Documentation Tab layout | [README](/packages/react/README.md) | [Docs](https://worldkit.dev/docs/react) |
+| **[`@worldkit/cli`](/packages/cli)** | `1.0.0` | Command line search & lookup utility | [README](/packages/cli/README.md) | [Docs](https://worldkit.dev/docs/cli) |
+| **[`@worldkit/data`](/packages/data)** | `1.0.0` | Core compiled immutable JSON datasets | [README](/packages/data/README.md) | [Docs](https://worldkit.dev/docs/data) |
 
 ---
 
@@ -17,37 +44,25 @@ It provides instant $O(1)$ lookups for countries, currencies, cities, states/sub
 
 WorldKit has **zero node-native dependencies** (`fs`, `net`, `path`). It relies purely on ES modules and standard JS objects, making it 100% compatible out-of-the-box with **Cloudflare Workers, Vercel Edge Functions, Deno, Bun, and AWS Lambda@Edge**.
 
-### Why WorldKit for Cloudflare Workers?
-- 🚀 **Zero Latency (< 0.1ms)**: In-memory hash maps resolve metadata with zero API calls or database lookups.
-- 📦 **Tiny Memory Footprint**: Tree-shakeable ESM imports mean your Cloudflare Worker bundle stays well below the 1MB limit.
-- 🛡️ **Edge Geolocation Integration**: Map `request.cf.country` directly to country flags, local currencies, timezones, and E.164 phone validation rules in 1 line of code.
-
-### Cloudflare Worker Handler Showcase
-
 ```typescript
 import { country, currency, validatePhone, formatPhone } from "@worldkit/core";
 
 export default {
   async fetch(request: Request): Promise<Response> {
-    // 1. Read edge geolocation header provided by Cloudflare V8 runtime
     const cfCountry = (request.cf?.country as string) || "US";
 
-    // 2. Instant O(1) metadata resolution (< 0.1ms execution time)
     const countryData = country(cfCountry);
     const currencyData = countryData ? currency(countryData.currency) : null;
 
-    // 3. Perform edge phone validation & formatting
     const inputPhone = "+819012345678";
     const isValidPhone = validatePhone(inputPhone, cfCountry);
     const formattedPhone = formatPhone(inputPhone, cfCountry);
 
-    // 4. Return instant localized payload
     return Response.json({
       success: true,
       edgeRegion: cfCountry,
       country: {
         name: countryData?.name,
-        nativeName: countryData?.nativeName,
         emojiFlag: countryData?.emoji,
         capital: countryData?.capital,
         phoneCode: `+${countryData?.phone}`,
@@ -69,65 +84,14 @@ export default {
 
 ---
 
-## 💻 Interactive Documentation Tab Component (`@worldkit/react`)
-
-WorldKit includes an interactive React Documentation Tab Layout component (`<DocumentationTabs />`) that you can embed directly in your documentation portal, Next.js dashboard, or Cloudflare Worker showcase app!
-
-```tsx
-import React from "react";
-import { DocumentationTabs } from "@worldkit/react";
-
-export function DocsPage() {
-  return (
-    <div className="max-w-6xl mx-auto p-6">
-      <DocumentationTabs defaultTab="cloudflare" theme="dark" />
-    </div>
-  );
-}
-```
-
-The `<DocumentationTabs />` component includes:
-1. **⚡ Cloudflare Workers**: Live code snippet & interactive V8 edge request simulator.
-2. **🚀 Core API**: Interactive explorer for country, currency, timezone, and state lookups.
-3. **⚛️ React Controls**: Live `<CountrySelect />`, `<StateSelect />`, `<CitySelect />`, `<TimezoneSelect />`, and `<CurrencySelect />` components.
-4. **🔍 Instant Search**: Real-time fuzzy multi-entity search engine playground.
-5. **🛡️ Validation & Formatting**: E.164 phone validator, EU VAT check, and postal code pattern matcher.
-
----
-
-## 📦 Monorepo Package Matrix
-
-Import the full facade via `@worldkit/core`, or pick granular, tree-shakeable micro-packages to optimize bundle size:
-
-| Package | Version | Description | Gzipped Size |
-| :--- | :--- | :--- | :--- |
-| **[`@worldkit/core`](/packages/core)** | `1.0.0` | Unified facade for all worldkit functions | ~4.5 KB |
-| **[`@worldkit/countries`](/packages/countries)** | `1.0.0` | 250+ Countries & Territories with ISO2/ISO3/Name index | ~2.1 KB |
-| **[`@worldkit/currencies`](/packages/currencies)** | `1.0.0` | 160+ ISO-4217 Currencies with symbols & country mapping | ~1.8 KB |
-| **[`@worldkit/cities`](/packages/cities)** | `1.0.0` | Major world cities by country ISO2 | ~1.6 KB |
-| **[`@worldkit/states`](/packages/states)** | `1.0.0` | 4,000+ States, Provinces & Subdivisions | ~1.5 KB |
-| **[`@worldkit/timezone`](/packages/timezone)** | `1.0.0` | 400+ Timezones with UTC offsets | ~1.2 KB |
-| **[`@worldkit/languages`](/packages/languages)** | `1.0.0` | 180+ ISO 639-1 languages | ~1.1 KB |
-| **[`@worldkit/phone`](/packages/phone)** | `1.0.0` | E.164 dial codes & length validation rules | ~1.4 KB |
-| **[`@worldkit/postal`](/packages/postal)** | `1.0.0` | Postal code regex patterns by country | ~1.2 KB |
-| **[`@worldkit/validators`](/packages/validators)** | `1.0.0` | Phone, EU VAT, Postal Code, Country & Currency validators | ~1.5 KB |
-| **[`@worldkit/formatters`](/packages/formatters)** | `1.0.0` | Currency, Address, and E.164 Phone formatters | ~1.4 KB |
-| **[`@worldkit/flags`](/packages/flags)** | `1.0.0` | Emoji flags & SVG flag helpers | ~0.8 KB |
-| **[`@worldkit/search`](/packages/search)** | `1.0.0` | Unified multi-entity search engine (< 3ms) | ~1.9 KB |
-| **[`@worldkit/react`](/packages/react)** | `1.0.0` | React select components & Documentation Tab layout | ~4.5 KB |
-| **[`@worldkit/cli`](/packages/cli)** | `1.0.0` | Command line search & lookup utility | ~3.3 KB |
-| **[`@worldkit/data`](/packages/data)** | `1.0.0` | Core compiled immutable JSON datasets | ~45 KB |
-
----
-
 ## 🚀 Quickstart & Installation
 
 ```bash
 # Install full suite
-pnpm add @worldkit/core
+npm install @worldkit/core
 
 # Or install specific tree-shakeable packages
-pnpm add @worldkit/countries @worldkit/currencies @worldkit/react
+npm install @worldkit/countries @worldkit/currencies @worldkit/react
 ```
 
 ### Core API Examples (`@worldkit/core`)
@@ -137,26 +101,23 @@ import { world } from "@worldkit/core";
 
 // Country lookups (O(1) Hash Map)
 const japan = world.country("JP");
-// { iso2: "JP", iso3: "JPN", name: "Japan", currency: "JPY", phone: "81", emoji: "🇯🇵" }
 
 // Currency lookups
 const usd = world.currency("USD");
-// { code: "USD", name: "US Dollar", symbol: "$" }
 
 // States & Cities
-const caStates = world.states("CA"); // Ontario, Quebec, etc.
-const usCities = world.cities("US"); // New York, Los Angeles, etc.
+const caStates = world.states("CA");
+const usCities = world.cities("US");
 
 // Multi-entity search engine
 const searchResults = world.search("Tokyo");
-// Returns ranked search results across cities, countries, currencies, and languages
 
-// E.164 Phone validation
-const isValid = world.validatePhone("+14155552671", "US"); // true
-const formatted = world.formatPhone("+14155552671", "US"); // "+1 (415) 555-2671"
+// E.164 Phone validation & formatting
+const isValid = world.validatePhone("+14155552671", "US");
+const formatted = world.formatPhone("9876543210", "IN");
 
 // EU VAT Verification
-const isVatValid = world.validateVat("DE123456789"); // true
+const isVatValid = world.validateVat("DE123456789");
 ```
 
 ---
@@ -215,8 +176,6 @@ npx @worldkit/cli validate-phone +919876543210 IN
 
 ## 📊 Performance & Benchmarks
 
-WorldKit is built for high-throughput edge environments and zero-latency web applications:
-
 | Operation | WorldKit (`@worldkit`) | Traditional Libraries | Speedup |
 | :--- | :--- | :--- | :--- |
 | **Country ISO Lookup** | **0.004 ms** | 0.42 ms (`i18n-iso-countries`) | **105x faster** |
@@ -227,23 +186,6 @@ WorldKit is built for high-throughput edge environments and zero-latency web app
 
 ---
 
-## 🧪 Testing & Quality Assurance
-
-All packages in the `@worldkit` monorepo maintain 100% test coverage verified with Vitest:
-
-```bash
-# Run monorepo unit tests
-pnpm test
-
-# Build all package artifacts
-pnpm build
-
-# Typecheck TypeScript definitions
-pnpm typecheck
-```
-
----
-
 ## 📜 License
 
-MIT License © [WorldKit Contributors](https://github.com/npmworldkit)
+MIT License © [WorldKit](https://worldkit.dev)

@@ -2,6 +2,7 @@
   "name": "worldkit-monorepo",
   "private": true,
   "description": "The modern global data toolkit for JavaScript & TypeScript",
+  "packageManager": "pnpm@10.18.3",
   "scripts": {
     "build": "pnpm --recursive run build",
     "test": "vitest run",

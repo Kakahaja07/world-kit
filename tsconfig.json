@@ -15,7 +15,24 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@worldkit/cities": ["./packages/cities/src/index.ts"],
+      "@worldkit/core": ["./packages/core/src/index.ts"],
+      "@worldkit/countries": ["./packages/countries/src/index.ts"],
+      "@worldkit/currencies": ["./packages/currencies/src/index.ts"],
+      "@worldkit/data": ["./packages/data/src/index.ts"],
+      "@worldkit/flags": ["./packages/flags/src/index.ts"],
+      "@worldkit/formatters": ["./packages/formatters/src/index.ts"],
+      "@worldkit/languages": ["./packages/languages/src/index.ts"],
+      "@worldkit/phone": ["./packages/phone/src/index.ts"],
+      "@worldkit/postal": ["./packages/postal/src/index.ts"],
+      "@worldkit/react": ["./packages/react/src/index.tsx"],
+      "@worldkit/search": ["./packages/search/src/index.ts"],
+      "@worldkit/states": ["./packages/states/src/index.ts"],
+      "@worldkit/timezone": ["./packages/timezone/src/index.ts"],
+      "@worldkit/validators": ["./packages/validators/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "dist"]
 }

@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/core",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "The modern global data toolkit for JavaScript & TypeScript - Core package",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -60,7 +60,10 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "homepage": "https://worldkit.in",
+  "homepage": "https://worldkit.in/docs/packages/core",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Kakahaja07/world-kit.git",

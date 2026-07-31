@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/react",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Accessible React dropdown components for global data selection",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -61,11 +61,14 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "homepage": "https://worldkit.in",
+  "homepage": "https://worldkit.in/docs/packages/react",
   "repository": {
     "type": "git",
     "url": "https://github.com/Kakahaja07/world-kit.git",
     "directory": "packages/react"
   },
-  "author": "WorldKit <hello@worldkit.in>"
+  "author": "WorldKit <hello@worldkit.in>",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/cli",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Command-line interface for @worldkit data lookup",
   "bin": {
     "world": "./dist/index.js"
@@ -45,11 +45,14 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "homepage": "https://worldkit.in",
+  "homepage": "https://worldkit.in/docs/packages/cli",
   "repository": {
     "type": "git",
     "url": "https://github.com/Kakahaja07/world-kit.git",
     "directory": "packages/cli"
   },
-  "author": "WorldKit <hello@worldkit.in>"
+  "author": "WorldKit <hello@worldkit.in>",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  }
 }

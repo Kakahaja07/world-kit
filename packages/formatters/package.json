@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/formatters",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Unified formatters for phone numbers, postal addresses, and localized currencies",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -50,11 +50,14 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "homepage": "https://worldkit.in",
+  "homepage": "https://worldkit.in/docs/packages/formatters",
   "repository": {
     "type": "git",
     "url": "https://github.com/Kakahaja07/world-kit.git",
     "directory": "packages/formatters"
   },
-  "author": "WorldKit <hello@worldkit.in>"
+  "author": "WorldKit <hello@worldkit.in>",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  }
 }

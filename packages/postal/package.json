@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/postal",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Modular postal regex lookup and validation",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -49,11 +49,14 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "homepage": "https://worldkit.in",
+  "homepage": "https://worldkit.in/docs/packages/postal",
   "repository": {
     "type": "git",
     "url": "https://github.com/Kakahaja07/world-kit.git",
     "directory": "packages/postal"
   },
-  "author": "WorldKit <hello@worldkit.in>"
+  "author": "WorldKit <hello@worldkit.in>",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  }
 }

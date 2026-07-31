@@ -1,0 +1,29 @@
+{
+  "name": "@worldkit/search",
+  "version": "1.0.0",
+  "description": "Fast multi-field prefix and O(1) index search engine",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@worldkit/cities": "workspace:*",
+    "@worldkit/countries": "workspace:*",
+    "@worldkit/currencies": "workspace:*",
+    "@worldkit/languages": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3"
+  }
+}

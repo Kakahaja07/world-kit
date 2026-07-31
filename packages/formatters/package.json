@@ -1,0 +1,27 @@
+{
+  "name": "@worldkit/formatters",
+  "version": "1.0.0",
+  "description": "Unified formatters for phone numbers, postal addresses, and localized currencies",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@worldkit/countries": "workspace:*",
+    "@worldkit/phone": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3"
+  }
+}

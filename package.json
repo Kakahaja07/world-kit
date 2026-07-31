@@ -1,0 +1,28 @@
+{
+  "name": "worldkit-monorepo",
+  "private": true,
+  "description": "The modern global data toolkit for JavaScript & TypeScript",
+  "scripts": {
+    "build": "pnpm --recursive run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "pnpm --recursive run typecheck",
+    "generate-data": "ts-node scripts/build-data.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.0.10",
+    "react": "^19.0.0",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.0.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

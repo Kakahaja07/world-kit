@@ -1,0 +1,38 @@
+{
+  "name": "@worldkit/react",
+  "version": "1.0.0",
+  "description": "Accessible React dropdown components for global data selection",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "dependencies": {
+    "@worldkit/cities": "workspace:*",
+    "@worldkit/countries": "workspace:*",
+    "@worldkit/currencies": "workspace:*",
+    "@worldkit/formatters": "workspace:*",
+    "@worldkit/search": "workspace:*",
+    "@worldkit/states": "workspace:*",
+    "@worldkit/timezone": "workspace:*",
+    "@worldkit/validators": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "react": "^19.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3"
+  }
+}

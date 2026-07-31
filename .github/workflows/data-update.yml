@@ -1,0 +1,42 @@
+name: Daily Dataset Update
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-datasets:
+    name: Download & Normalize Datasets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Install Dependencies
+        run: pnpm install
+
+      - name: Execute Dataset Build Pipeline
+        run: pnpm generate-data
+
+      - name: Run Tests
+        run: pnpm test
+
+      - name: Create Pull Request if Changes Detected
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(data): daily automated dataset updates"
+          title: "chore(data): daily automated dataset updates"
+          body: "Automated daily dataset update pipeline triggered by GitHub Actions."
+          branch: "auto-data-update"

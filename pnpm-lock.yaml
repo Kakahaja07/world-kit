@@ -222,12 +222,21 @@ importers:
       '@worldkit/currencies':
         specifier: workspace:*
         version: link:../currencies
+      '@worldkit/formatters':
+        specifier: workspace:*
+        version: link:../formatters
+      '@worldkit/search':
+        specifier: workspace:*
+        version: link:../search
       '@worldkit/states':
         specifier: workspace:*
         version: link:../states
       '@worldkit/timezone':
         specifier: workspace:*
         version: link:../timezone
+      '@worldkit/validators':
+        specifier: workspace:*
+        version: link:../validators
     devDependencies:
       '@types/react':
         specifier: ^19.0.10

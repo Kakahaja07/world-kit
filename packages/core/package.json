@@ -36,5 +36,27 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "keywords": [
+    "worldkit",
+    "typescript",
+    "javascript",
+    "npm",
+    "country-data",
+    "countries",
+    "cities",
+    "states",
+    "currency",
+    "timezones",
+    "languages",
+    "phone-code",
+    "postal-code",
+    "flags",
+    "iso3166",
+    "iso4217",
+    "validation",
+    "geodata",
+    "i18n",
+    "developer-tools"
+  ]
 }

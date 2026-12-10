@@ -6,5 +6,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   minify: false,
-  sourcemap: true,
+  // Generated data tables: a source map would double the package and help no one debug
+  sourcemap: false,
 });

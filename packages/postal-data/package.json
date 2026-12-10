@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/postal-data",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Postal code lookup for about 120 countries: places, district and state for a ZIP or PIN code, loaded one country at a time",
   "type": "module",
   "module": "./dist/index.js",

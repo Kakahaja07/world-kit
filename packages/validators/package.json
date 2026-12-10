@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/validators",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Unified validator functions for phone, VAT, postal code, country, and currency",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

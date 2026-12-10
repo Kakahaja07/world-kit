@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/search",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Fast multi-field prefix and O(1) index search engine",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@worldkit/data": "workspace:*",
     "@worldkit/cities": "workspace:*",
     "@worldkit/countries": "workspace:*",
     "@worldkit/currencies": "workspace:*",

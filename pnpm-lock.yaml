@@ -252,6 +252,9 @@ importers:
       '@worldkit/currencies':
         specifier: workspace:*
         version: link:../currencies
+      '@worldkit/data':
+        specifier: workspace:*
+        version: link:../data
       '@worldkit/formatters':
         specifier: workspace:*
         version: link:../formatters
@@ -292,6 +295,9 @@ importers:
       '@worldkit/currencies':
         specifier: workspace:*
         version: link:../currencies
+      '@worldkit/data':
+        specifier: workspace:*
+        version: link:../data
       '@worldkit/languages':
         specifier: workspace:*
         version: link:../languages

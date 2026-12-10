@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   publish:
-    name: Publish @worldkit v1.0.3 to NPM
+    name: Publish @worldkit v2.0.0 to NPM
     runs-on: ubuntu-latest
 
     steps:
@@ -79,6 +79,6 @@ jobs:
 
       - name: Post-publish summary
         run: |
-          echo "🎉 Successfully published all @worldkit packages v1.0.3!"
+          echo "🎉 Successfully published all @worldkit packages v2.0.0!"
           echo "📚 Documentation: https://worldkit.in"
           echo "📦 NPM: https://www.npmjs.com/org/worldkit"

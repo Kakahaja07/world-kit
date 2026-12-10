@@ -1,6 +1,6 @@
 {
   "name": "@worldkit/cities-data",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Every city and town of 1,000+ people in 245 countries, loaded one country at a time",
   "type": "module",
   "module": "./dist/index.js",

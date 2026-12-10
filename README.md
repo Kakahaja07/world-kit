@@ -7,7 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%20100%25-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tree Shakeable](https://img.shields.io/badge/Tree%20Shakeable-O(1)%20Lookup-764ABC?style=flat-square)]()
 
-**WorldKit** is the modern, ultra-fast, zero-dependency global data toolkit for **JavaScript, TypeScript, Cloudflare Workers, Edge Runtimes, React, and Node.js**.
+**WorldKit** is the modern, ultra-fast global data toolkit for **JavaScript, TypeScript, Cloudflare Workers, Edge Runtimes, React, and Node.js**.
 
 It provides instant $O(1)$ lookups for countries, currencies, cities, states/subdivisions, timezones, languages, flags, E.164 phone formatting & validation, EU VAT verification, postal code regexes, and a unified multi-entity search engine (< 3ms).
 
@@ -21,22 +21,24 @@ Every package in WorldKit is designed to be standalone, tree-shakeable, and inde
 
 | Package | Version | Description | Package README | Full Docs |
 | :--- | :--- | :--- | :--- | :--- |
-| **[`@worldkit/core`](/packages/core)** | `1.0.3` | Unified facade for all WorldKit functions | [README](/packages/core/README.md) | [Docs](https://worldkit.in/docs/packages/core) |
-| **[`@worldkit/countries`](/packages/countries)** | `1.0.3` | 250+ Countries & Territories with ISO2/ISO3 lookups | [README](/packages/countries/README.md) | [Docs](https://worldkit.in/docs/packages/countries) |
-| **[`@worldkit/currencies`](/packages/currencies)** | `1.0.3` | 160+ ISO-4217 Currencies with symbols & country mapping | [README](/packages/currencies/README.md) | [Docs](https://worldkit.in/docs/packages/currencies) |
-| **[`@worldkit/cities`](/packages/cities)** | `1.0.3` | Major world cities filtered by country ISO2 | [README](/packages/cities/README.md) | [Docs](https://worldkit.in/docs/packages/cities) |
-| **[`@worldkit/states`](/packages/states)** | `1.0.3` | 4,000+ States, Provinces & Subdivisions | [README](/packages/states/README.md) | [Docs](https://worldkit.in/docs/packages/states) |
-| **[`@worldkit/timezone`](/packages/timezone)** | `1.0.3` | 400+ Timezones with UTC offsets | [README](/packages/timezone/README.md) | [Docs](https://worldkit.in/docs/packages/timezone) |
-| **[`@worldkit/languages`](/packages/languages)** | `1.0.3` | 180+ ISO 639-1 languages with native names | [README](/packages/languages/README.md) | [Docs](https://worldkit.in/docs/packages/languages) |
-| **[`@worldkit/phone`](/packages/phone)** | `1.0.3` | E.164 dial codes & length validation rules | [README](/packages/phone/README.md) | [Docs](https://worldkit.in/docs/packages/phone) |
-| **[`@worldkit/postal`](/packages/postal)** | `1.0.3` | Postal code regex patterns by country | [README](/packages/postal/README.md) | [Docs](https://worldkit.in/docs/packages/postal) |
-| **[`@worldkit/validators`](/packages/validators)** | `1.0.3` | Phone, EU VAT, Postal Code, Country & Currency validators | [README](/packages/validators/README.md) | [Docs](https://worldkit.in/docs/packages/validators) |
-| **[`@worldkit/formatters`](/packages/formatters)** | `1.0.3` | Currency, Address, and E.164 Phone formatters | [README](/packages/formatters/README.md) | [Docs](https://worldkit.in/docs/packages/formatters) |
-| **[`@worldkit/flags`](/packages/flags)** | `1.0.3` | Emoji flags & SVG flag helpers | [README](/packages/flags/README.md) | [Docs](https://worldkit.in/docs/packages/flags) |
-| **[`@worldkit/search`](/packages/search)** | `1.0.3` | Unified multi-entity search engine (< 3ms) | [README](/packages/search/README.md) | [Docs](https://worldkit.in/docs/packages/search) |
-| **[`@worldkit/react`](/packages/react)** | `1.0.3` | React select components & Documentation Tab layout | [README](/packages/react/README.md) | [Docs](https://worldkit.in/docs/packages/react) |
-| **[`@worldkit/cli`](/packages/cli)** | `1.0.3` | Command line search & lookup utility | [README](/packages/cli/README.md) | [Docs](https://worldkit.in/docs/packages/cli) |
-| **[`@worldkit/data`](/packages/data)** | `1.0.3` | Core compiled immutable JSON datasets | [README](/packages/data/README.md) | [Docs](https://worldkit.in/docs/packages/data) |
+| **[`@worldkit/core`](/packages/core)** | `2.0.0` | Unified facade for all WorldKit functions | [README](/packages/core/README.md) | [Docs](https://worldkit.in/docs/packages/core) |
+| **[`@worldkit/countries`](/packages/countries)** | `2.0.0` | All 249 ISO 3166-1 countries & territories with ISO2/ISO3 lookups | [README](/packages/countries/README.md) | [Docs](https://worldkit.in/docs/packages/countries) |
+| **[`@worldkit/currencies`](/packages/currencies)** | `2.0.0` | 150+ ISO 4217 currencies with symbols & country mapping | [README](/packages/currencies/README.md) | [Docs](https://worldkit.in/docs/packages/currencies) |
+| **[`@worldkit/cities`](/packages/cities)** | `2.0.0` | Every capital and city of 100,000+ people (5,900+), with population & time zone | [README](/packages/cities/README.md) | [Docs](https://worldkit.in/docs/packages/cities) |
+| **[`@worldkit/states`](/packages/states)** | `2.0.0` | All 5,000+ ISO 3166-2 states, provinces & subdivisions | [README](/packages/states/README.md) | [Docs](https://worldkit.in/docs/packages/states) |
+| **[`@worldkit/timezone`](/packages/timezone)** | `2.0.0` | 400+ IANA time zones with daylight-saving-aware offsets | [README](/packages/timezone/README.md) | [Docs](https://worldkit.in/docs/packages/timezone) |
+| **[`@worldkit/languages`](/packages/languages)** | `2.0.0` | 190+ languages with native names & text direction | [README](/packages/languages/README.md) | [Docs](https://worldkit.in/docs/packages/languages) |
+| **[`@worldkit/phone`](/packages/phone)** | `2.0.0` | Parse, format & validate numbers with libphonenumber rules | [README](/packages/phone/README.md) | [Docs](https://worldkit.in/docs/packages/phone) |
+| **[`@worldkit/postal`](/packages/postal)** | `2.0.0` | Postal code regex patterns by country | [README](/packages/postal/README.md) | [Docs](https://worldkit.in/docs/packages/postal) |
+| **[`@worldkit/postal-data`](/packages/postal-data)** | `2.0.0` | Opt-in: ZIP/PIN code lookup for ~120 countries, loaded per country | [README](/packages/postal-data/README.md) | [Docs](https://worldkit.in/docs/packages/postal) |
+| **[`@worldkit/cities-data`](/packages/cities-data)** | `2.0.0` | Opt-in: 162,000+ cities & towns of 1,000+ people, loaded per country | [README](/packages/cities-data/README.md) | [Docs](https://worldkit.in/docs/packages/cities) |
+| **[`@worldkit/validators`](/packages/validators)** | `2.0.0` | Phone, EU VAT, Postal Code, Country & Currency validators | [README](/packages/validators/README.md) | [Docs](https://worldkit.in/docs/packages/validators) |
+| **[`@worldkit/formatters`](/packages/formatters)** | `2.0.0` | Currency, Address, and E.164 Phone formatters | [README](/packages/formatters/README.md) | [Docs](https://worldkit.in/docs/packages/formatters) |
+| **[`@worldkit/flags`](/packages/flags)** | `2.0.0` | Emoji flags & SVG flag helpers | [README](/packages/flags/README.md) | [Docs](https://worldkit.in/docs/packages/flags) |
+| **[`@worldkit/search`](/packages/search)** | `2.0.0` | Unified multi-entity search engine (< 3ms) | [README](/packages/search/README.md) | [Docs](https://worldkit.in/docs/packages/search) |
+| **[`@worldkit/react`](/packages/react)** | `2.0.0` | React select components & Documentation Tab layout | [README](/packages/react/README.md) | [Docs](https://worldkit.in/docs/packages/react) |
+| **[`@worldkit/cli`](/packages/cli)** | `2.0.0` | Command line search & lookup utility | [README](/packages/cli/README.md) | [Docs](https://worldkit.in/docs/packages/cli) |
+| **[`@worldkit/data`](/packages/data)** | `2.0.0` | Core compiled immutable JSON datasets | [README](/packages/data/README.md) | [Docs](https://worldkit.in/docs/packages/data) |
 
 ---
 

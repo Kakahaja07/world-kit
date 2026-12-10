@@ -5,6 +5,7 @@ export interface Language {
   code: string;
   name: string;
   nativeName: string;
+  direction?: "ltr" | "rtl";
 }
 
 const languageMap = new Map<string, Language>();
@@ -27,4 +28,16 @@ export function language(code: string): Language | undefined {
 export function languages(countryIso2: string): string[] {
   const c = country(countryIso2);
   return c ? c.languages : [];
+}
+
+// Names used in the documentation at worldkit.in
+
+/** Language by ISO 639 code. */
+export const getLanguage = language;
+
+/** Official languages of a country, as language objects. */
+export function getLanguagesByCountry(countryIso2: string): Language[] {
+  return languages(countryIso2)
+    .map((code) => language(code))
+    .filter((l): l is Language => Boolean(l));
 }

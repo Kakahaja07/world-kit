@@ -15,10 +15,10 @@ Lookup country dial codes, expected mobile lengths, validate E.164 phone numbers
 ## ⚡ Features
 
 - ☎️ **International Calling Codes**: Get dial codes for 250+ countries (e.g. `"IN"` -> `91`, `"US"` -> `1`).
-- 🛡️ **Phone Length & Pattern Validation**: Check mobile digit lengths and ITU E.164 specifications.
-- 🎨 **Clean Formatting**: Formats phone numbers into standard readable international formats.
-- ⚡ **Zero Heavy RegEx Engine**: Extremely fast (<0.01ms) suitable for Cloudflare Workers & High-Traffic APIs.
-- 📦 **Tiny Size**: ~1.4 KB gzipped with zero external runtime dependencies.
+- 🛡️ **Real validation**: Checks each country's number patterns from Google's libphonenumber, not just the length.
+- 🎨 **Country formatting**: Formats numbers the way each country writes them, internationally and nationally.
+- 🔎 **Parsing**: Country, calling code, E.164 form and line type (mobile, landline, toll-free…) from any input.
+- 📦 **Size**: uses [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) with full metadata, about 56 KB gzipped.
 
 ---
 
@@ -41,7 +41,9 @@ import {
   phoneCode,
   mobileLength,
   validatePhone,
-  formatPhone
+  formatPhone,
+  parsePhone,
+  formatAsYouType
 } from "@worldkit/phone";
 
 // 1. Get Country Phone Dial Code
@@ -60,7 +62,16 @@ console.log(validatePhone("12345", "IN"));         // false
 
 // 4. Format Phone Numbers
 console.log(formatPhone("9876543210", "IN"));  // "+91 98765 43210"
-console.log(formatPhone("+819012345678", "JP")); // "+81 9012345678"
+console.log(formatPhone("+819012345678", "JP")); // "+81 90 1234 5678"
+
+// 5. Parse a Number
+parsePhone("9876543210", "IN");
+// { valid: true, countryCode: "IN", callingCode: "+91", national: "9876543210",
+//   e164: "+919876543210", type: "mobile",
+//   formatted: { international: "+91 98765 43210", national: "098765 43210", uri: "tel:+919876543210" } }
+
+// 6. Format While the User Types
+console.log(formatAsYouType("4155552", "US")); // "(415) 555-2"
 ```
 
 ---
@@ -74,10 +85,16 @@ Returns the international calling code (e.g. `91` for `"IN"`).
 Returns the expected number of mobile digits for that country.
 
 ### `validatePhone(phone: string, countryIso2?: string): boolean`
-Validates whether a phone string conforms to international length and calling prefix rules.
+True when the number is a real, dialable number. With a country, it must belong to that country; without one, it must be international (`+…` or `00…`). `isValidPhone` is the same function.
 
 ### `formatPhone(phone: string, countryIso2?: string): string`
-Formats raw digits into formatted E.164 phone string.
+Formats a number in international form (`"+1 415 555 0100"`). Returns the input unchanged if it can't be read.
+
+### `parsePhone(input: string, countryIso2?: string): ParsedPhone`
+Splits a number into country, calling code, national number, E.164 form, line type and formatted versions.
+
+### `formatAsYouType(input: string, countryIso2?: string): string`
+Formats a partly typed number for an input field.
 
 ---
 

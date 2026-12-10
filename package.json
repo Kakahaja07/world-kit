@@ -22,12 +22,19 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "typecheck": "pnpm --recursive run typecheck",
-    "generate-data": "ts-node scripts/build-data.ts"
+    "generate-data": "node --experimental-strip-types --no-warnings scripts/build-data.ts && biome format --write packages/data/src/generated.ts",
+    "fetch-cities": "mkdir -p sources/geonames-cities && curl -sfL -o sources/geonames-cities/cities1000.zip https://download.geonames.org/export/dump/cities1000.zip && curl -sfL -o sources/geonames-cities/admin1CodesASCII.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt && unzip -o -q sources/geonames-cities/cities1000.zip -d sources/geonames-cities",
+    "generate-cities": "node --experimental-strip-types --no-warnings scripts/build-cities.ts && biome format --write packages/cities-data/src/countries.generated.ts packages/data/src/cities.generated.ts",
+    "fetch-postal": "mkdir -p sources/geonames-postal && curl -sfL -o sources/geonames-postal/allCountries.zip https://download.geonames.org/export/zip/allCountries.zip && unzip -o -q sources/geonames-postal/allCountries.zip -d sources/geonames-postal",
+    "generate-postal": "node --experimental-strip-types --no-warnings scripts/build-postal.ts && biome format --write packages/postal-data/src/countries.generated.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@types/node": "^22.20.1",
     "@types/react": "^19.0.10",
+    "cldr-bcp47": "49.0.0",
+    "cldr-core": "49.0.0",
+    "libphonenumber-js": "1.13.18",
     "react": "^19.0.0",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
@@ -35,6 +42,6 @@
     "vitest": "^3.0.6"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   }
 }

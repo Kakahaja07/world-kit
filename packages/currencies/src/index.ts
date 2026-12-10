@@ -1,4 +1,4 @@
-import { CURRENCIES_LIST, type CurrencyData } from "@worldkit/data";
+import { COMPACT_COUNTRIES, CURRENCIES_LIST } from "@worldkit/data";
 
 export interface Currency {
   code: string;
@@ -13,9 +13,10 @@ const countryCurrencyMap = new Map<string, Currency>();
 
 for (const curr of CURRENCIES_LIST) {
   currencyMap.set(curr.code.toUpperCase(), curr);
-  for (const c of curr.countries) {
-    countryCurrencyMap.set(c.toUpperCase(), curr);
-  }
+}
+for (const c of COMPACT_COUNTRIES) {
+  const curr = CURRENCIES_LIST[c.c];
+  if (curr) countryCurrencyMap.set(c.i2, curr);
 }
 
 /**
@@ -48,3 +49,8 @@ export function currencySymbol(code: string): string {
   const curr = currency(code);
   return curr ? curr.symbol : "";
 }
+
+// Names used in the documentation at worldkit.in
+
+/** Currency by ISO 4217 code. */
+export const getCurrency = currency;

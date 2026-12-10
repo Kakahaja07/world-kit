@@ -14,8 +14,8 @@ Lookup major world cities by country code, city name, and geographical coordinat
 
 ## ⚡ Features
 
-- 🌆 **Major Global Cities**: Filter world cities by country ISO2 code or search by city name.
-- 📍 **Geographical Coordinates**: Latitude and longitude values for mapping applications.
+- 🌆 **Major Global Cities**: Every capital and every city of 100,000+ people (about 5,900), largest first per country.
+- 📍 **Details**: Coordinates, population, IANA time zone and ISO 3166-2 state code for each city.
 - 🚀 **Zero Latency**: Pure JavaScript ESM module with instant lookups.
 - 📦 **Lazy Loading Support**: Built-in `loadCities()` async function for code-splitting bundle optimization.
 
@@ -43,18 +43,20 @@ const usCities = cities("US");
 console.log(usCities[0]);
 /*
 {
-  id: 101,
-  name: "New York",
+  id: 5128581,
+  name: "New York City",
   country: "US",
   state: "NY",
-  lat: 40.7128,
-  lng: -74.0060
+  lat: 40.7143,
+  lng: -74.006,
+  population: 8804190,
+  timezone: "America/New_York"
 }
 */
 
 // 2. Lookup a city by name (case-insensitive)
 const tokyo = city("Tokyo");
-console.log(tokyo?.lat, tokyo?.lng); // 35.6762, 139.6503
+console.log(tokyo?.lat, tokyo?.lng); // 35.6895, 139.6917
 
 // 3. Get all cities across all countries
 const allCities = cities();
@@ -70,8 +72,15 @@ const data = await loadCities();
 ### `cities(countryIso2?: string): City[]`
 Returns an array of major cities. If `countryIso2` is provided (e.g. `"US"`), filters cities by country.
 
-### `city(name: string): City | undefined`
-Look up city information by name (case-insensitive).
+### `city(name: string, countryIso2?: string): City | undefined`
+Look up a city by name (case-insensitive). Without a country, the most populous city of that name.
+
+### `findNearestCity(lat: number, lng: number): City | undefined`
+The built-in city closest to a point.
+
+### Smaller towns
+
+For every town of 1,000+ people (about 162,000 places), install [`@worldkit/cities-data`](../cities-data/README.md), which loads one country at a time: `await loadCities("IN")`.
 
 ### `loadCities(): Promise<City[]>`
 Async helper function for dynamic imports and code splitting.

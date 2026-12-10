@@ -52,3 +52,14 @@ export function formatCurrency(
     return `${currencyCode.toUpperCase()} ${amount.toFixed(2)}`;
   }
 }
+
+// Names used in the documentation at worldkit.in
+
+/** Formats a number with a locale's grouping, e.g. 1234567 in "en-IN" -> "12,34,567". */
+export function formatNumber(value: number, locale = "en-US"): string {
+  try {
+    return new Intl.NumberFormat(locale).format(value);
+  } catch {
+    return String(value);
+  }
+}

@@ -18,6 +18,8 @@ export interface Country {
   timezones: string[];
   emoji: string;
   postal: string;
+  /** Shape of the postal code: # is a digit, @ a letter (e.g. "#####-####"). */
+  postalFormat?: string;
   driving: "right" | "left";
-  weekStart: "monday" | "sunday" | "saturday";
+  weekStart: "monday" | "sunday" | "saturday" | "friday";
 }

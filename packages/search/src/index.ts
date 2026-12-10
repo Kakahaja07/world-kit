@@ -137,3 +137,8 @@ export function search(
   results.sort((a, b) => b.score - a.score);
   return results.slice(0, limit);
 }
+
+// Names used in the documentation at worldkit.in
+
+/** Searches countries, currencies, cities and languages at once. */
+export const searchAll = search;

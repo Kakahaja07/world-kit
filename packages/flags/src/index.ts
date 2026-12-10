@@ -20,3 +20,17 @@ export function flagSvg(countryIso2: string): string {
   const code = countryIso2.toLowerCase();
   return `https://flagcdn.com/${code}.svg`;
 }
+
+// Names used in the documentation at worldkit.in
+
+/** Flag emoji for an ISO2 code. */
+export const getFlagEmoji = flagEmoji;
+
+/** URL of a flag SVG from the flag-icons set, in a 4:3 or 1:1 ratio. */
+export function getFlagUrl(
+  countryIso2: string,
+  ratio: "4x3" | "1x1" = "4x3",
+): string {
+  if (!countryIso2 || countryIso2.length !== 2) return "";
+  return `https://cdn.jsdelivr.net/npm/flag-icons@7.8.0/flags/${ratio}/${countryIso2.toLowerCase()}.svg`;
+}

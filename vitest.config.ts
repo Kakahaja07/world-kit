@@ -8,6 +8,10 @@ export default defineConfig({
         __dirname,
         "./packages/cities/src/index.ts",
       ),
+      "@worldkit/cities-data": path.resolve(
+        __dirname,
+        "./packages/cities-data/src/index.ts",
+      ),
       "@worldkit/countries": path.resolve(
         __dirname,
         "./packages/countries/src/index.ts",
@@ -35,6 +39,10 @@ export default defineConfig({
       "@worldkit/postal": path.resolve(
         __dirname,
         "./packages/postal/src/index.ts",
+      ),
+      "@worldkit/postal-data": path.resolve(
+        __dirname,
+        "./packages/postal-data/src/index.ts",
       ),
       "@worldkit/search": path.resolve(
         __dirname,

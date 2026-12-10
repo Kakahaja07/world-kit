@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@worldkit/countries": "workspace:*"
+    "@worldkit/countries": "workspace:*",
+    "libphonenumber-js": "1.13.18"
   },
   "devDependencies": {
     "tsup": "^8.4.0",

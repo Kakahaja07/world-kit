@@ -5,7 +5,10 @@
       "**/dist/**",
       "**/node_modules/**",
       "pnpm-lock.yaml",
-      "**/coverage/**"
+      "**/coverage/**",
+      "packages/postal-data/countries/**",
+      "packages/cities-data/countries/**",
+      "sources/**"
     ]
   },
   "organizeImports": {

@@ -46,6 +46,13 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Fetch and generate postal code and city data
+        run: |
+          pnpm fetch-postal
+          pnpm generate-postal
+          pnpm fetch-cities
+          pnpm generate-cities
+
       - name: Run Typecheck & Tests
         run: |
           pnpm typecheck

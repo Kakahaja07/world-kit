@@ -40,3 +40,8 @@ export function validateVat(vatNumber: string): boolean {
   // Generic validation rule for alphanumeric VAT format
   return /^[A-Z]{2}[A-Z0-9]{2,13}$/.test(cleanVat);
 }
+
+// Names used in the documentation at worldkit.in
+
+/** True for an ISO 3166-1 alpha-2 or alpha-3 country code. */
+export const isCountryCode = validateCountry;

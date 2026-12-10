@@ -99,9 +99,14 @@ function run() {
       }
       const isValid = world.validatePhone(phoneNum, countryIso);
       const formatted = world.formatPhone(phoneNum, countryIso);
+      const parsed = world.parsePhone(phoneNum, countryIso);
       console.log(`Phone Number: ${phoneNum}`);
       console.log(`Valid:        ${isValid ? "YES (✓)" : "NO (✗)"}`);
       console.log(`Formatted:    ${formatted}`);
+      if (parsed.countryCode)
+        console.log(`Country:      ${parsed.countryCode}`);
+      if (parsed.type)
+        console.log(`Type:         ${parsed.type.replace(/_/g, " ")}`);
       break;
     }
     case "help":

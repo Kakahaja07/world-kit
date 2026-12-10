@@ -61,6 +61,12 @@ Validates whether a given postal code string satisfies country postal formatting
 
 ---
 
+## Postal code lookup
+
+This package checks the format of a postal code. To find the places, district and state behind a code (`"560001"` → Bangalore, Karnataka), use [`@worldkit/postal-data`](../postal-data/README.md), a separate opt-in package covering about 120 countries.
+
+---
+
 ## 📐 TypeScript Support
 
 Includes strict TypeScript declarations.

@@ -34,6 +34,16 @@ jobs:
       - name: Verify LICENSE file exists
         run: test -f LICENSE || (echo "::error::LICENSE file is missing!" && exit 1)
 
+      - name: Fetch and generate postal code and city data
+        # The generators run TypeScript directly, which needs Node 22.6+.
+        # On older Node the postal-data and cities-data tests skip themselves.
+        if: matrix.node-version == 22
+        run: |
+          pnpm fetch-postal
+          pnpm generate-postal
+          pnpm fetch-cities
+          pnpm generate-cities
+
       - name: Run Linter
         run: pnpm lint
 

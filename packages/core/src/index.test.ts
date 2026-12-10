@@ -49,7 +49,7 @@ describe("@worldkit/core", () => {
   });
 
   it("should validate postal codes and VAT", () => {
-    expect(world.postalRegex("US")).toBe("^[0-9]{5}(-[0-9]{4})?$");
+    expect(world.postalRegex("US")).toBe("^\\d{5}(-\\d{4})?$");
     expect(world.validatePostalCode("US", "90210")).toBe(true);
     expect(world.validatePostalCode("US", "ABCDE")).toBe(false);
     expect(world.validateVat("GB123456789")).toBe(true);

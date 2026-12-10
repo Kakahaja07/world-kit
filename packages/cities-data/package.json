@@ -1,0 +1,48 @@
+{
+  "name": "@worldkit/cities-data",
+  "version": "1.0.3",
+  "description": "Every city and town of 1,000+ people in 245 countries, loaded one country at a time",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "countries", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node -e \"require('node:fs').statSync('countries/IN.mjs')\" || (echo 'City data missing: run pnpm fetch-cities and pnpm generate-cities at the repo root' && exit 1)"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "worldkit",
+    "cities",
+    "towns",
+    "geonames",
+    "geodata",
+    "reverse-geocoding",
+    "i18n"
+  ],
+  "license": "MIT",
+  "homepage": "https://worldkit.in/docs/packages/cities",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kakahaja07/world-kit.git",
+    "directory": "packages/cities-data"
+  },
+  "author": "WorldKit <hello@worldkit.in>",
+  "bugs": {
+    "url": "https://github.com/Kakahaja07/world-kit/issues"
+  }
+}

@@ -27,3 +27,11 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Postal code data: fetched with `pnpm fetch-postal`, generated with `pnpm generate-postal`
+sources/geonames-postal/
+packages/postal-data/countries/
+
+# City data: fetched with `pnpm fetch-cities`, generated with `pnpm generate-cities`
+sources/geonames-cities/
+packages/cities-data/countries/
